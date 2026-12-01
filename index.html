@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang = "en">
+    <head>
+        <meta charset = "UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Preciously Mine!</title>
+        <link rel="stylesheet" href="css/base.css">
+        <link rel="stylesheet" href="css/intro.css">
+        <link rel="stylesheet" href="css/shell.css">
+        <link rel="stylesheet" href="css/puzzle.css">
+        <link rel="stylesheet" href="css/cake.css">
+        <link rel="stylesheet" href="css/finale.css">
+    </head>
+    <body>
+        <!--Layer 1: Persistent Ocean Background-->
+        <div id="ocean-bg">
+            <video id="ocean-video" autoplay muted loop playsinline>
+                <source src="C:\Users\lenovo\Desktop\RIDDHI\assests\video\Ocean.mp4" type="video/mp4">
+            </video>
+        </div>
+
+        <!--2. For night mode & golden spotlight layer-->
+        <div id="night-overlay"></div>
+        <div id="spotlight-overlay"></div>
+
+        <!--3. Main interactive stages -->
+        <main id="app">
+            <section id="stage-shell" class="stage">
+                <!--<div id="shore-wave"></div>-->
+                <!-- 3D hinged seashell container-->
+                <div id="shell-wrapper" class="hidden">
+                    <div  id="seashell" role="button" aria-label="Open Seashell">
+                        <div class="shell-bottom"></div>
+                        <div class="shell-pearl"><pre>🫂♥️</pre></div>
+                        <div class="shell-top"></div>
+                    </div>
+                    <p class="shell-hint">Tap the seashell...</p>
+                </div>
+            </section>
+
+            <section id="stage-puzzle" class="stage">
+                <p class="puzzle-instruction">Arrange the washed up letters!</p>
+                <div id="puzzle-board"></div>
+                <div id="scattered-area"></div>
+            </section>
+
+            <section id="stage-cake" class="stage">
+                <p id="cake-prompt" class="cake-instruction">Make a wish & blow out on th candles</p>
+
+                <div id="cake-container" role="button" aria-label="Birthday cake with candles">
+                    <!--3. candles-->
+                    <div class="candles-row">
+                        <div class="candle"><div class="flame"></div><div class="smoke"></div></div>
+                        <div class="candle"><div class="flame"></div><div class="smoke"></div></div>
+                        <div class="candle"><div class="flame"></div><div class="smoke"></div></div>
+                    </div>
+
+                    <!--Layered cake tiers-->
+                    <div class="cake-tier tier-top">
+                        <div class="frosting-drip"></div>
+                    </div>
+                    <div class="cake-tier tier-bottom">
+                        <div class="frosting-drip"></div>
+                    </div>
+                    <div class="cake-plate"></div>
+                </div>
+
+                <button id="mic-btn" class="cake-btn">🎤 Use Mic to Blow Candles</button>
+                <p class="cake-subhint">(Or tap the candles directly)</p>
+            </section>
+
+            <section id="stage-memory" class="stage"> 
+                <h2 class="memory-title">Down Memory Lane </h2>
+
+                <!--Dual parallel sliding photo lanes -->
+                <div class="lanes-wrapper">
+                    <div class="photo-lane lane-left" id="lane-1"></div>
+                    <div class="photo-lane lane-right" id="lane-2"></div>
+                </div>
+
+                <button id="to-letter-btn" class="finale-btn"> One Last Thing...</button>
+                </section>
+                
+                <section id="stage-letter" class="stage">
+                    <!--3D sealed envelope-->
+                    <div id="envelope-wrapper">
+                    <div id="envelope" role="button" aria-label="open birthday letter">
+                    <div class="env-back"></div>
+                    <div class="env-letter-preview">For You...</div>
+                    <div class="env-pocket"></div>
+                    <div class="env-flap"></div>
+                    <div class="wax-seal">❤️</div>
+                    </div>
+                    <p class="env-hint">Tap the seal to open</p>
+                    </div>
+
+                    <!--expanded letter-->
+                    <article id="letter-paper" class="hidden">
+                        <div class="letter-scroll">
+                            <h3><b>LITTLE ONE,</b></h3>
+                            <pre>
+        <b>Happiest Birthday to MY Amazing, super Pretty and cutest little Sister.</b>
+                            </pre>
+                            <pre align="center">
+I love you so much to express in just some words but still I would do.
+You are the happiness, peacefulness and the root that keep  me, mumma and daddy happy, at peace and keep going.
+You are our hope, pride seeing you happy and peaceful makes everything worth it.
+Remember you are your DIDI's pride , she loves you immensely never let anyone dim your light,
+never settle for anything less and never ever lower your standards love.
+No matter what you choose to pursue whether in career or personal life 
+always remember you have you BIG sister to support you and rooting for you. 
+You are MY little star for whom i would do anything to watch and keep you shining brightest.
+<b>Love You Soo Much</b>
+MAY THIS YEARS BRING LOTS OF HAPPINESS AND PEACEFULLNESS ANS OFCOURSE WEALTH.
+        JAI SHREE RADHAKRISHNA.
+                            </pre>
+                            <p class="letter-signoff">With love,<br> Yours DIDI.</p>
+
+                            <!--INTERACTIVE WITTY END NOTE-->
+                            <div class="ps-box">
+                                <button id="reveal-ps-btn">Look here dumbo</button>
+                                <p id="ps-text" class="hidden">
+                                    Love You
+                                </p>
+                            </div>
+                        </div>
+                    </article>
+                </section>
+        </main>
+
+        <!--4. intro - video screen-->
+        <div id="intro-stage">
+            <video id="intro-video" playsinline preload="auto">
+                <source id="assests/video/to be" type="video/mp4">
+            </video>
+            <button id="sound-btn" class="intro-btn">Tap to play with sound</button>
+            <button id="skip-btn" class="intro-btn">Skip</button>
+        </div>
+
+        <!--5. Mobile Potrait Warning-->
+        <div id="rotate-overlay">
+            <div class="rotatebox">
+                <div class="phone-icon">📱</div>
+                <p>Rotate your phone little one!</p>
+                <button id = "force-continue-btn">Continue anyway</button>
+            </div>
+        </div>
+
+        <script src="js/cake.js"></script>
+        <script src="js/shell.js"></script>
+        <script src="js/puzzle.js"></script>
+        <script src="js/finale.js"></script>
+        <script src="js/main.js"></script>
+
+    </body>
+    
+</html>

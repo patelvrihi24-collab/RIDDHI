@@ -1,0 +1,166 @@
+#stage-cake {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    padding: 16px;
+}
+
+.cake-instruction {
+    color: #fff;
+    font-size: clamp(1.1rem, 3vw, 1.45rem);
+    font-weight: 700;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
+    text-align: center;
+    transition: opacity 0.6s ease;
+}
+
+/* cake wrapper */
+#cake-container {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 30px;
+    cursor: pointer;
+    animation: cakePop 0.8s cubic-bezier(0.2, 1.3, 0.4, 1);
+}
+
+@keyframes cakePop {
+    0% {transform: scale(0.4) translateY(50px); opacity: 0;}
+    100% {transform: scale(1) translateY(0); opacity: 1;}
+}
+
+/* Candles & flickering flame */
+.candles-row {
+    display: flex;
+    gap: 28px;
+    z-index: 5;
+    margin-bottom: -4px;
+}
+
+.candle {
+    position: relative;
+    width: 12px;
+    height: 44px;
+    border-radius: 4px 4px 0 0;
+    background: repeating-linear-gradient(
+        -45deg,
+        #fff,
+        #fff 5px,
+        #ff6b6b 5px,
+        #ff6b6b 10px
+    );
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+}
+
+.flame {
+    position: absolute;
+    top: -22px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 14px;
+    height: 22px;
+    background: radial-gradient(circle at 50% 75%, #fff7ae 15%, #ffae00 60%, #ff5400 100%);
+    border-radius: 50% 50% 50% 50%/ 65% 65% 35% 35%;
+    box-shadow: 0 0 18px #ffae00, 0 0 35px rgba(255, 174, 0, 0.7);
+    animation: flicker 0.18s infinite alternate;
+    transform-origin: bottom center;
+}
+
+@keyframes flicker {
+    0% {transform: translateX(-50%) scale(1) rotate(-3deg);}
+    100% {transform: translateX(-50%) scale(1.08, 0.92) rotate(3deg);}
+}
+
+/* extinguished state & rising smoke */
+#cake-container.blown-out .flame {
+    opacity: 0;
+    transform: translateX(-50%) scale(0);
+    transition: all 0.25s ease;
+}
+
+.smoke {
+    position: absolute;
+    top: -24px;
+    left: 50%;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(235, 235, 235, 0.75);
+    opacity: 0;
+    pointer-events: none;
+}
+
+#cake-container.blown-out .smoke {
+    animation: smokeRise 1.8s ease-out forwards;
+}
+
+@keyframes smokeRise {
+    0% {opacity: 0.85; transform: translate(-50%, 0) scale(1);}
+    100% {opacity: 0; transform: translate(-30%, -55px) scale(3);}
+}
+
+/* cake tiers */
+.cake-tier {
+    position: relative;
+    border-radius: 14px 14px 6px 6px;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+
+.tier-top {
+    width: 150px;
+    height: 48px;
+    background: linear-gradient(to bottom, #ffccd5, #ff8fa3);
+    z-index: 4;
+}
+
+.tier-bottom {
+    width: 210px;
+    height: 58px;
+    background: linear-gradient(to bottom, #ffb3c1, #ff758f);
+    margin-top: -4px;
+    z-index: 3;
+}
+
+.frosting-dip {
+    width: 100%;
+    height: 16px;
+    background: #fff8f0;
+    border-radius: 0 0 12px 12px;
+}
+
+.cake-plate {
+    width: 250px;
+    height: 14px;
+    background: #f8f9fa;
+    border-radius: 999px;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.5);
+    margin-top: -2px;
+}
+
+/*Mic button & subhint */
+.cake-btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #ffd166, #f77f00);
+    color: #1d1e2c;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+    transition: transform 0.2s ease, opacity 0.4s ease;
+}
+
+.cake-btn:active {
+    transform: scale(0.95);
+}
+
+.cake-subhint {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.85rem;
+    text-shadow: 0 1px 6px rgba(0,0,0,0.8);
+}

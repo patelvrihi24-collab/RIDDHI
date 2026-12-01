@@ -1,0 +1,124 @@
+/*#stage-shell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/*1. Incoming shore wave*/
+/*
+#shore-wave {
+    position: fixed;
+    bottom: -100%;
+    left: -10%;
+    width: 120%;
+    height: 65dvh;
+    background: radial-gradient(
+        ellipse at 50% 0%,
+        rgba(255, 255, 255, 0.85) 0%,
+        rgba(170, 235, 255, 0.55) 12%,
+        rgba(30, 144, 200, 0.35) 45%,
+        transparent 80%
+    );
+    border-radius: 50% 50% 0 0;
+    pointer-events: none;
+    z-index: 12;
+}
+
+#shore-wave.wash-in {
+    animation: waveWash 3.2s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+}
+
+@keyframes waveWash {
+    0% {bottom: -70dvh; opacity: 0;}
+    45% {bottom: -10dvh; opacity: 1;}
+    100% {bottom: -75dvh; opacity: 0;}
+}
+*/
+
+/*2. 3D seasell Wrapper */
+#shell-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    perspective: 900px;
+    transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+
+#shell-wrapper.hidden {
+    opacity: 0;
+    transform: translateY(40px) scale(0.7);
+    pointer-events: none;
+}
+
+#seashell {
+    position: relative;
+    width: 150px;
+    height: 130px;
+    transform-style: preserve-3d;
+    cursor: pointer;
+    animation: shellFloat 3s ease-in-out infinite;
+}
+
+@keyframes shellFloat {
+    0%, 100% {transform: translateY(0px);}
+    50% {transform: translateY(-8px);}
+}
+
+/*Bottom & Top shell halves*/
+.shell-bottom,
+.shell-top {
+    position: absolute;
+    inset: 0;
+    border-radius: 50% 50% 42% 42% / 60% 60% 35% 35%;
+    box-shadow: 0 12px 28px rgba(0,0,0,0.35);
+}
+
+.shell-top {
+    background: repeating-conic-gradient(
+        from 165deg at 50% 95%,
+        hsl(21, 81%, 94%) 0deg 8deg,
+        #dec4bb 8deg 16deg
+    );
+    transform-origin: bottom center;
+    transition: transform 0.9s cubic-bezier(0.3,1.3,0.4,1);
+    z-index: 3;
+}
+
+/* Inner glowing pearl/sparkle */
+.shell-pearl {
+    position: absolute;
+    bottom: 22px;
+    left: 50%;
+    transform: translateX(-50%) scale(0.5);
+    font-size: 2.2rem;
+    opacity: 0;
+    filter: drop-shadow(0 0 15px gold);
+    transition: all 0.7s ease 0.2s;
+    z-index: 2;
+}
+
+/* open state when tapped */
+#seashell.opened
+.shell-top {
+    transform: rotateX(135deg);
+}
+
+#seashell.opened
+.shell-pearl {
+    opacity: 1;
+    transform: translateX(-50%) translateY(-25px) scale(1.4);
+}
+
+.shell-hint {
+    color: #fff;
+    font-size: 1.05rem;
+    letter-spacing: 0.5px;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
+    animation: pulseHint 2s ease-in-out ;
+}
+
+@keyframes pulseHint {
+    0%, 100% {opacity: 0.6;}
+    50% {opacity: 10;}
+}

@@ -1,0 +1,110 @@
+/* (rotate-phone prompt + full-screen intro video styling) */
+#intro-stage {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.8s ease;
+}
+
+#intro-stage.fade-out {
+    opacity: 0;
+    pointer-events: none;
+}
+
+#intro-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/*IF that stubborn little one clicks "continue anyway" in potrait mode,prevent cropping*/
+body.force-potrait #intro-video {
+    object-fit: contain;
+}
+
+/*2. Intro control buttons */
+.intro-btn {
+    position: fixed;
+    z-index: 105;
+    padding: 10px 20px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.55);
+    color: #fff;
+    font-size: 0.95rem;
+    cursor: pointer;
+    backdrop-filter: blur(6px);
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.intro-btn:active {
+    transform: scale(0.95);
+}
+
+#sound-btn {
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 1.1rem;
+    padding: 14px 28px;
+    background: rgba(255, 255, 255, 0.18);
+    display: none; /*JS reveals this only if browser blocks autoplay with sound*/    
+}
+
+#skip-btn {
+    bottom: 24px;
+    right: 24px;
+}
+
+#rotate-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(8, 12, 24, 0.96);
+    color: #fff;
+    display: none; /*hidden by default onn desktop and landscape phones*/
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 24px; 
+}
+
+.rotate-box {
+    max-width: 300px;
+    display: flex;
+    flex-direction: coloumn;
+    align-items: center;
+    gap: 16px;
+}
+
+.phone-icon {
+    font-size: 3.5rem;
+    animation: tiltPhone 1.8s ease-in-out infinite;
+}
+
+@keyframes tiltPhone {
+    0%, 20% {transform: rotate(0deg);}
+    60%, 100% {transform: rotate(-90deg);}
+}
+
+#force-continue-btn {
+    margin-top: 8px;
+    padding: 8px 16px;
+    background: transparent;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+
+/* Show rotate overlay ONLY on potrait mobile screens BEFORE into intro finishes */
+@media screen and (orientation: potrait) and (max-width: 900px) {
+    body:not(.intro-finished):not(.force-portrait) #rotate-overlay {
+        display: flex;
+    }
+}
